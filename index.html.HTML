@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARL Bolívar: Una Alianza Estratégica para Imprimascol Ltda</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.23/jspdf.plugin.autotable.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'bolivar-green': '#008044',
+                        'bolivar-yellow': '#FFDC5D',
+                        'bolivar-dark': '#2B2B2B',
+                        'bolivar-medium-gray': '#686868',
+                        'bolivar-light-gray': '#CCCCCC',
+                        'bolivar-background': '#F7F7F7',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+        }
+        .active-nav {
+            color: #008044;
+            border-bottom: 2px solid #008044;
+        }
+        .inactive-nav {
+            color: #686868;
+            border-bottom: 2px solid transparent;
+        }
+        .section {
+            display: none;
+        }
+        .section.active {
+            display: block;
+        }
+        .pillar-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .pillar-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 128, 68, 0.15);
+        }
+        .pillar-card.expanded {
+            transform: scale(1.02);
+            box-shadow: 0 15px 35px rgba(0, 128, 68, 0.2);
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .comparison-row:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .comparison-row:hover {
+            background-color: #e8f5e8;
+        }
+        
+        /* Estilos para el nuevo formulario */
+        .bg-bolivar-green-new { background-color: #009056; }
+        .hover\:bg-bolivar-green-dark:hover { background-color: #007548; }
+        .border-bolivar-green-new { border-color: #009056; }
+        .focus\:ring-bolivar-green-new:focus {
+            --tw-ring-color: #009056;
+        }
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            cursor: pointer;
+            filter: invert(0.5);
+        }
+    </style>
+</head>
+<body class="bg-bolivar-background text-bolivar-dark">
+
+    <div class="container mx-auto p-4 md:p-8">
+        
+        <header class="text-center mb-8">
+            <div class="flex justify-center items-center gap-8 mb-4">
+                <img src="https://i.postimg.cc/MKy8RDC1/logo.png" alt="Logo Seguros Bolívar" class="h-16 md:h-20 w-auto">
+                <img src="https://i.postimg.cc/J0vhTxKy/image001-removebg-preview.png" alt="Logo Agencia Intermediaria" class="h-16 md:h-20 w-auto">
+            </div>
+            <h1 class="text-3xl md:text-5xl font-black text-bolivar-green">Una Alianza Estratégica para</h1>
+            <h2 class="text-2xl md:text-4xl font-bold text-bolivar-dark mb-4">Imprimascol Ltda</h2>
+            <div class="w-24 h-1 bg-bolivar-yellow mx-auto mb-6"></div>
+            <p class="text-lg text-bolivar-medium-gray max-w-2xl mx-auto">
+                Entendemos que su empresa es un motor de innovación. Su ARL debe ser un socio que potencie esa cultura.
+            </p>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="flex flex-wrap justify-center mb-8 border-b border-bolivar-light-gray">
+            <button onclick="showSection('pillars')" class="nav-btn px-4 py-2 mx-2 mb-2 font-medium transition-all duration-300 active-nav">
+                Pilares de Valor
+            </button>
+            <button onclick="showSection('comparison')" class="nav-btn px-4 py-2 mx-2 mb-2 font-medium transition-all duration-300 inactive-nav">
+                Comparativo
+            </button>
+            <button onclick="showSection('analysis')" class="nav-btn px-4 py-2 mx-2 mb-2 font-medium transition-all duration-300 inactive-nav">
+                Beneficios
+            </button>
+            <button onclick="showSection('trust')" class="nav-btn px-4 py-2 mx-2 mb-2 font-medium transition-all duration-300 inactive-nav">
+                Confianza
+            </button>
+        </nav>
+
+
+
+        <!-- Pillars Section -->
+        <section id="pillars" class="section active">
+            <div class="text-center mb-8">
+                <h3 class="text-3xl font-bold text-bolivar-green mb-4">Un Ecosistema de Bienestar para su Éxito</h3>
+                <p class="text-bolivar-medium-gray max-w-4xl mx-auto leading-relaxed">
+                    Más que una ARL, somos un motor de crecimiento. Explore cómo nuestros pilares fundamentales se alinean con la visión de Imprimascol Ltda, transformando la obligación en una oportunidad estratégica.
+                </p>
+                <p class="text-bolivar-medium-gray mt-4 text-sm">Haz clic en cada pilar para conocer más detalles</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="pillar-card bg-white rounded-lg shadow-lg p-6 text-center" onclick="togglePillar('wellness')">
+                    <div class="text-4xl mb-4">💚</div>
+                    <h4 class="text-xl font-bold text-bolivar-green mb-2">Bienestar Integral y Familiar</h4>
+                    <p class="text-bolivar-medium-gray text-sm">Nuestra filosofía "El Arte de Estar Bien" trasciende el espacio de trabajo, integrando a las familias para fortalecer el bienestar total.</p>
+                </div>
+                
+                <div class="pillar-card bg-white rounded-lg shadow-lg p-6 text-center" onclick="togglePillar('technology')">
+                    <div class="text-4xl mb-4">🚀</div>
+                    <h4 class="text-xl font-bold text-bolivar-green mb-2">Tecnología e Innovación</h4>
+                    <p class="text-bolivar-medium-gray text-sm">Herramientas digitales que simplifican la gestión del SG-SST y empoderan a su equipo con autocuidado proactivo</p>
+                </div>
+                
+                <div class="pillar-card bg-white rounded-lg shadow-lg p-6 text-center" onclick="togglePillar('medical')">
+                    <div class="text-4xl mb-4">🏥</div>
+                    <h4 class="text-xl font-bold text-bolivar-green mb-2">Gestión Médica Ágil</h4>
+                    <p class="text-bolivar-medium-gray text-sm">Atención oportuna y cercana que minimiza el ausentismo y demuestra un cuidado excepcional por su gente.</p>
+                </div>
+                
+                <div class="pillar-card bg-white rounded-lg shadow-lg p-6 text-center" onclick="togglePillar('productivity')">
+                    <div class="text-4xl mb-4">📈</div>
+                    <h4 class="text-xl font-bold text-bolivar-green mb-2">Cultura y Productividad</h4>
+                    <p class="text-bolivar-medium-gray text-sm">Alineamos la prevención con sus objetivos de negocio, midiendo el impacto del bienestar en la productividad.</p>
+                </div>
+            </div>
+
+            <!-- Pillar Details -->
+            <div id="pillar-details" class="bg-white rounded-lg shadow-lg p-6" style="display: none;">
+                <div id="wellness-details" class="pillar-detail" style="display: none;">
+                    <h4 class="text-2xl font-bold text-bolivar-green mb-4">Bienestar Integral y Familiar</h4>
+                    <p class="text-bolivar-medium-gray mb-6 leading-relaxed">
+                        "El Arte de Estar Bien" es una estrategia viva que se adapta a su organización con herramientas concretas y de alto impacto. Así es como lo construimos con usted:
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-bolivar-background rounded-lg p-4">
+                            <div class="flex items-start gap-4">
+                                <!-- IMAGEN 1 -->
+                                <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center flex-shrink-0">
+                                    <img src="https://i.postimg.cc/rmyWmVrW/DIAGNOSTICO.png" alt="Diagnóstico de Bienestar 360" class="w-full h-full object-cover rounded-full">
+                                </div>
+                                <div class="flex-1">
+                                    <h5 class="font-bold text-bolivar-green mb-2">📊 Diagnóstico de Bienestar 360°</h5>
+                                    <p class="text-bolivar-medium-gray text-sm leading-relaxed">
+                                        Realizamos un diagnóstico de la percepción de bienestar en su empresa, evaluando 6 ejes clave (físico, emocional, financiero, familiar, productividad y organizacional). Los resultados se presentan en un dashboard interactivo que nos permite co-crear con usted un plan de trabajo enfocado en cerrar brechas y medir el progreso año tras año.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-bolivar-background rounded-lg p-4">
+                            <div class="flex items-start gap-4">
+                                <!-- GIF 2 -->
+                                <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center flex-shrink-0">
+                                     <img src="https://i.postimg.cc/wB6wdd0y/APP-BOLIVAR-CONMIGO.png" alt="App Bolívar Conmigo" class="w-full h-full object-cover rounded-full">
+                                </div>
+                                <div class="flex-1">
+                                    <h5 class="font-bold text-bolivar-green mb-2">📱 App Bolívar Conmigo Personalizada</h5>
+                                    <p class="text-bolivar-medium-gray text-sm leading-relaxed">
+                                        Le entregamos nuestra App personalizable para todos sus colaboradores. Podemos incluir su logo (marca compartida), crear desafíos saludables (ej: torneos de rumba con nuestro gimnasio virtual Les Mills) y utilizarla como un canal de comunicación directo para mantener a su equipo involucrado.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-bolivar-background rounded-lg p-4">
+                            <div class="flex items-start gap-4">
+                                <!-- IMAGEN 3 -->
+                                <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center flex-shrink-0">
+                                    <img src="https://i.postimg.cc/Rq5TprW0/PROFE.png" alt="PROFE BE" class="w-full h-full object-cover rounded-full">
+                                </div>
+                                <div class="flex-1">
+                                    <h5 class="font-bold text-bolivar-green mb-2">🎓 PROFE BE: Formación Relevante</h5>
+                                    <p class="text-bolivar-medium-gray text-sm leading-relaxed">
+                                        Acceda a webinars con expertos sobre temas actuales y de interés, alineados a los 6 ejes del bienestar. Desde finanzas personales hasta el empoderamiento femenino en el mes de las madres, ofrecemos contenido que realmente importa.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-bolivar-background rounded-lg p-4">
+                            <div class="flex items-start gap-4">
+                                <!-- IMAGEN 4 -->
+                                <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center flex-shrink-0">
+                                    <img src="https://i.postimg.cc/9M01rY3c/CLUB-BIENESTAR.png" alt="Club de Bienestar Bolívar" class="w-full h-full object-cover rounded-full">
+                                </div>
+                                <div class="flex-1">
+                                    <h5 class="font-bold text-bolivar-green mb-2">🏷️ Club de Bienestar Bolívar</h5>
+                                    <p class="text-bolivar-medium-gray text-sm leading-relaxed">
+                                        Usted y sus colaboradores tendrán acceso a nuestro club exclusivo, con descuentos en una amplia red de aliados (ópticas, cursos de inglés y más). Un beneficio tangible que lleva el bienestar más allá del lugar de trabajo.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-bolivar-background rounded-lg p-4">
+                            <div class="flex items-start gap-4">
+                                <!-- IMAGEN 5 -->
+                                <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center flex-shrink-0">
+                                    <img src="https://i.postimg.cc/tTckPnyW/REPORTE-TENDENCIAS.png" alt="Reporte de Tendencias" class="w-full h-full object-cover rounded-full">
+                                </div>
+                                <div class="flex-1">
+                                    <h5 class="font-bold text-bolivar-green mb-2">📈 Reporte de Tendencias Corporativas</h5>
+                                    <p class="text-bolivar-medium-gray text-sm leading-relaxed">
+                                        Le mantenemos a la vanguardia con nuestro reporte actualizado sobre las tendencias en bienestar corporativo, mostrándole las prácticas de las empresas que hoy son referentes en el cuidado de sus colaboradores.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- AI Campaign Generator Section -->
+                    <div class="mt-8 bg-gradient-to-r from-bolivar-green to-green-600 rounded-lg p-6 text-white">
+                        <h5 class="text-xl font-bold mb-3 flex items-center">
+                            <span class="text-2xl mr-2">✨</span>
+                            Generador de Campañas de Bienestar
+                        </h5>
+                        <p class="mb-6 text-green-100">
+                            Experimente cómo co-creamos su plan de bienestar. Seleccione un eje y generaremos ideas de campañas personalizadas para Imprimascol Ltda.
+                        </p>
+                        
+                        <div class="grid md:grid-cols-3 gap-4 mb-6">
+                            <button onclick="generateCampaign('emocional')" class="campaign-btn bg-white bg-opacity-20 hover:bg-opacity-30 text-white px-4 py-3 rounded-lg font-medium transition-all duration-300 border border-white border-opacity-30">
+                                💚 Bienestar Emocional
+                            </button>
+                            <button onclick="generateCampaign('fisico')" class="campaign-btn bg-white bg-opacity-20 hover:bg-opacity-30 text-white px-4 py-3 rounded-lg font-medium transition-all duration-300 border border-white border-opacity-30">
+                                💪 Bienestar Físico
+                            </button>
+                            <button onclick="generateCampaign('financiero')" class="campaign-btn bg-white bg-opacity-20 hover:bg-opacity-30 text-white px-4 py-3 rounded-lg font-medium transition-all duration-300 border border-white border-opacity-30">
+                                💰 Bienestar Financiero
+                            </button>
+                        </div>
+                        
+                        <div id="campaign-result" class="bg-white rounded-lg p-6 text-bolivar-dark" style="display: none;">
+                            <div id="campaign-content"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="technology-details" class="pillar-detail" style="display: none;">
+                    <h4 class="text-2xl font-bold text-bolivar-green mb-4">Tecnología e Innovación</h4>
+                    <p class="text-bolivar-medium-gray mb-6 leading-relaxed">
+                        <strong>Innovación a su Servicio:</strong> Le proporcionamos un conjunto de herramientas tecnológicas exclusivas, desarrolladas por Bolívar, para hacer la gestión de la seguridad y la salud más eficiente, predictiva e integrada.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-bolivar-background rounded-lg p-4">
+                            <div class="flex items-start gap-4">
+                                <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center flex-shrink-0">
+                                    <img src="https://i.postimg.cc/3NC1k8rH/GUARDIAN-DE-LA-PRODUCTIVIDAD.png" alt="Guardián de la Productividad" class="w-full h-full object-cover rounded-full">
+                                </div>
+                                <div class="flex-1">
+                                    <h5 class="font-bold text-bolivar-green mb-2">🛡️ Guardián de la Productividad</h5>
+                                    <p class="text-bolivar-medium-gray text-sm leading-relaxed">
+                                        Software integral para administrar su SG-SST, con listas de chequeo y la capacidad de trabajar sin conexión a internet.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-bolivar-background rounded-lg p-4">
+                            <div class="flex items-start gap-4">
+                                <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center flex-shrink-0">
+                                    <img src="https://i.postimg.cc/8khtKHRn/BOLIVAR-SABER.png" alt="Bolívar Saber" class="w-full h-full object-cover rounded-full">
+                                </div>
+                                <div class="flex-1">
+                                    <h5 class="font-bold text-bolivar-green mb-2">🎓 Bolívar Saber</h5>
+                                    <p class="text-bolivar-medium-gray text-sm leading-relaxed">
+                                        Plataforma de formación donde puede acceder a nuestros cursos o subir los suyos, certificar y hacer seguimiento al progreso de sus empleados.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-bolivar-background rounded-lg p-4">
+                            <div class="flex items-start gap-4">
+                                <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center flex-shrink-0">
+                                    <img src="https://i.postimg.cc/bJn3j0Kr/riesgo-quimico.png" alt="Software de Riesgo Químico" class="w-full h-full object-cover rounded-full">
+                                </div>
+                                <div class="flex-1">
+                                    <h5 class="font-bold text-bolivar-green mb-2">⚗️ Software de Riesgo Químico</h5>
+                                    <p class="text-bolivar-medium-gray text-sm leading-relaxed">
+                                        Gestione sustancias, matrices de compatibilidad, hojas de seguridad y genere etiquetas de rotulado.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-bolivar-background rounded-lg p-4">
+                            <div class="flex items-start gap-4">
+                                <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center flex-shrink-0">
+                                    <img src="https://i.postimg.cc/1z2JT77b/ACTIVATE.png" alt="Activate" class="w-full h-full object-cover rounded-full">
+                                </div>
+                                <div class="flex-1">
+                                    <h5 class="font-bold text-bolivar-green mb-2">💪 Activate</h5>
+                                    <p class="text-bolivar-medium-gray text-sm leading-relaxed">
+                                        Software para evaluar la carga física (dinámica y sedente) en los puestos de trabajo.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-bolivar-background rounded-lg p-4">
+                            <div class="flex items-start gap-4">
+                                <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center flex-shrink-0">
+                                    <img src="https://i.postimg.cc/XY22KYfj/AFFORT-HEALTH.png" alt="Affort Health" class="w-full h-full object-cover rounded-full">
+                                </div>
+                                <div class="flex-1">
+                                    <h5 class="font-bold text-bolivar-green mb-2">🧠 Affort Health</h5>
+                                    <p class="text-bolivar-medium-gray text-sm leading-relaxed">
+                                        Acceso a charlas y capacitaciones grupales enfocadas en la salud mental de su equipo.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-bolivar-background rounded-lg p-4">
+                            <div class="flex items-start gap-4">
+                                <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center flex-shrink-0">
+                                    <img src="https://i.postimg.cc/pLVGnFnc/EMERGENCIAS.png" alt="Software de Emergencias" class="w-full h-full object-cover rounded-full">
+                                </div>
+                                <div class="flex-1">
+                                    <h5 class="font-bold text-bolivar-green mb-2">🚨 Software de Emergencias</h5>
+                                    <p class="text-bolivar-medium-gray text-sm leading-relaxed">
+                                        Administre su plan de emergencias, incluyendo análisis de vulnerabilidad, georreferenciación y procedimientos operativos normalizados (PONS).
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="medical-details" class="pillar-detail" style="display: none;">
+                    <h4 class="text-2xl font-bold text-bolivar-green mb-4">Gestión Médica Ágil</h4>
+                    <p class="text-bolivar-medium-gray mb-6 leading-relaxed">
+                        <strong>Cuidado Oportuno y Eficaz:</strong> Nuestro modelo de gestión médica está diseñado para ser resolutivo y cercano, garantizando que sus colaboradores reciban la mejor atención cuando más lo necesitan, minimizando el impacto en su bienestar y en la operación de su empresa.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-bolivar-background rounded-lg p-4">
+                            <div class="flex items-start gap-4">
+                                <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center flex-shrink-0">
+                                    <img src="https://i.postimg.cc/X7k1J8Xy/ARL-DINAMICA.png" alt="ARL Dinámica" class="w-full h-full object-cover rounded-full">
+                                </div>
+                                <div class="flex-1">
+                                    <h5 class="font-bold text-bolivar-green mb-2">🚑 ARL Dinámica</h5>
+                                    <p class="text-bolivar-medium-gray text-sm leading-relaxed">
+                                        Atención médica para eventos leves y moderados directamente en su empresa (en 9 ciudades), reduciendo drásticamente el ausentismo.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-bolivar-background rounded-lg p-4">
+                            <div class="flex items-start gap-4">
+                                <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center flex-shrink-0">
+                                    <img src="https://i.postimg.cc/6QyMMxcd/FARMACIA-EN-SUS-MANOS.png" alt="Farmacia en sus manos" class="w-full h-full object-cover rounded-full">
+                                </div>
+                                <div class="flex-1">
+                                    <h5 class="font-bold text-bolivar-green mb-2">💊 Farmacia en sus manos</h5>
+                                    <p class="text-bolivar-medium-gray text-sm leading-relaxed">
+                                        Entrega de medicamentos a domicilio para mayor comodidad y continuidad del tratamiento.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-bolivar-background rounded-lg p-4">
+                            <div class="flex items-start gap-4">
+                                <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center flex-shrink-0">
+                                    <img src="https://i.postimg.cc/4NgFsM4g/REHAND.png" alt="Rehabilitación Integral Retoma" class="w-full h-full object-cover rounded-full">
+                                </div>
+                                <div class="flex-1">
+                                    <h5 class="font-bold text-bolivar-green mb-2">🔄 Rehabilitación Integral "Retoma"</h5>
+                                    <p class="text-bolivar-medium-gray text-sm leading-relaxed">
+                                        Acompañamiento completo en la rehabilitación post-lesión, incluyendo el apoyo de inteligencia artificial (Rehand*) para optimizar las terapias. *Solo enfocado en miembros superiores.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="productivity-details" class="pillar-detail" style="display: none;">
+                    <h4 class="text-2xl font-bold text-bolivar-green mb-4">Cultura y Productividad</h4>
+                    <p class="text-bolivar-medium-gray mb-6 leading-relaxed">
+                        <strong>Prevención que Impulsa el Negocio:</strong> Vamos más allá de la prevención de accidentes. Nuestro modelo busca alinear la seguridad con la estrategia de su negocio, demostrando que una cultura segura es una cultura productiva.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-bolivar-background rounded-lg p-4">
+                            <div class="flex items-start gap-4">
+                                <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center flex-shrink-0">
+                                    <img src="https://i.postimg.cc/FKZXtLJj/MODELO-DE-PRODUCTIVIDAD.png" alt="Modelo de Productividad" class="w-full h-full object-cover rounded-full">
+                                </div>
+                                <div class="flex-1">
+                                    <h5 class="font-bold text-bolivar-green mb-2">📊 Modelo de Productividad</h5>
+                                    <p class="text-bolivar-medium-gray text-sm leading-relaxed">
+                                        Estrategia que alinea el SG-SST con sus objetivos corporativos, con indicadores medibles de impacto.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-bolivar-background rounded-lg p-4">
+                            <div class="flex items-start gap-4">
+                                <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center flex-shrink-0">
+                                    <img src="https://i.postimg.cc/9fVHNpzm/ADN.png" alt="ADN de la Seguridad" class="w-full h-full object-cover rounded-full">
+                                </div>
+                                <div class="flex-1">
+                                    <h5 class="font-bold text-bolivar-green mb-2">🧬 ADN de la Seguridad</h5>
+                                    <p class="text-bolivar-medium-gray text-sm leading-relaxed">
+                                        Test predictivo que mide la probabilidad individual de un desempeño seguro, permitiendo intervenciones personalizadas.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-bolivar-background rounded-lg p-4">
+                            <div class="flex items-start gap-4">
+                                <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center flex-shrink-0">
+                                    <img src="https://i.postimg.cc/tCKjFyjV/CULTURA.jpg" alt="Diagnóstico de Cultura" class="w-full h-full object-cover rounded-full">
+                                </div>
+                                <div class="flex-1">
+                                    <h5 class="font-bold text-bolivar-green mb-2">🤖 Diagnóstico de Cultura</h5>
+                                    <p class="text-bolivar-medium-gray text-sm leading-relaxed">
+                                        Usamos IA para evaluar la percepción y prácticas de seguridad en 8 dimensiones clave, permitiéndonos ver qué tan interiorizada está la cultura en cada colaborador.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-bolivar-background rounded-lg p-4">
+                            <div class="flex items-start gap-4">
+                                <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center flex-shrink-0">
+                                    <img src="https://i.postimg.cc/Qx9DBCR3/MATRIZ.png" alt="Matriz de Requisitos Legales" class="w-full h-full object-cover rounded-full">
+                                </div>
+                                <div class="flex-1">
+                                    <h5 class="font-bold text-bolivar-green mb-2">⚖️ Matriz de Requisitos Legales</h5>
+                                    <p class="text-bolivar-medium-gray text-sm leading-relaxed">
+                                        Integrada en el Guardián de la Productividad, esta herramienta le ayuda a asegurar el cumplimiento normativo de manera sencilla.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 bg-gradient-to-r from-blue-600 to-blue-800 rounded-lg p-6 text-white">
+                        <h5 class="text-xl font-bold mb-3 flex items-center">
+                            <span class="text-2xl mr-2">🤖</span>
+                            Analista de Riesgos por Cargo (Potenciado por IA)
+                        </h5>
+                        <p class="mb-6 text-blue-100">
+                            Descubra cómo la inteligencia artificial nos ayuda a ser proactivos. Ingrese un cargo de su empresa y obtenga un pre-análisis de riesgos potenciales.
+                        </p>
+                        
+                        <div class="bg-white rounded-lg p-6 text-bolivar-dark">
+                            <div class="flex gap-4 mb-4">
+                                <input 
+                                    type="text" 
+                                    id="cargoInput" 
+                                    placeholder="Ej: secretaria, operario, supervisor..." 
+                                    class="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500"
+                                >
+                                <button 
+                                    onclick="analyzeRisk()" 
+                                    class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium transition-all duration-300"
+                                >
+                                    Analizar Riesgos
+                                </button>
+                            </div>
+                            
+                            <div id="risk-analysis-result" class="mt-6" style="display: none;">
+                                <div id="risk-analysis-content"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="comparison" class="section">
+            <div class="text-center mb-8">
+                <h3 class="text-3xl font-bold text-bolivar-green mb-4">Análisis Comparativo</h3>
+                <h4 class="text-xl font-semibold text-bolivar-dark mb-4">Comparativo Detallado de Propuesta de Valor</h4>
+                <p class="text-bolivar-medium-gray max-w-4xl mx-auto leading-relaxed">
+                    Vea punto por punto cómo nuestra oferta integral se compara con otras opciones del mercado, demostrando un valor superior en cada categoría.
+                </p>
+            </div>
+            
+            <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+                <div class="flex items-center justify-center gap-4 mb-6">
+                    <label class="text-bolivar-dark font-medium">Aseguradora actual:</label>
+                    <select id="currentInsurer" onchange="updateComparison()" class="px-4 py-2 border border-bolivar-light-gray rounded-lg focus:outline-none focus:border-bolivar-green">
+                        <option value="">Seleccione...</option>
+                        <option value="SURA">SURA</option>
+                        <option value="COLMENA">COLMENA</option>
+                        <option value="AXA COLPATRIA">AXA COLPATRIA</option>
+                        <option value="POSITIVA">POSITIVA</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div id="comparison-table" class="bg-white rounded-lg shadow-lg overflow-hidden" style="display: none;">
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-bolivar-green text-white">
+                            <tr>
+                                <th class="px-6 py-4 text-left font-bold">Variable</th>
+                                <th class="px-6 py-4 text-center font-bold">ARL Bolívar</th>
+                                <th id="competitor-header" class="px-6 py-4 text-center font-bold">Competidor</th>
+                            </tr>
+                        </thead>
+                        <tbody id="comparison-tbody">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div id="no-selection" class="bg-white rounded-lg shadow-lg p-8 text-center">
+                <div class="text-6xl mb-4">📊</div>
+                <h4 class="text-xl font-bold text-bolivar-green mb-2">Seleccione una Aseguradora</h4>
+                <p class="text-bolivar-medium-gray">Elija la aseguradora actual en el menú desplegable para ver el comparativo detallado.</p>
+            </div>
+        </section>
+
+        <section id="analysis" class="section">
+            <div class="text-center mb-8">
+                <h3 class="text-3xl font-bold text-bolivar-green mb-4">Beneficios para su Empresa</h3>
+                <h4 class="text-xl font-semibold text-bolivar-dark mb-4">Diseñado para el Crecimiento de Imprimascol Ltda</h4>
+                <p class="text-bolivar-medium-gray max-w-4xl mx-auto leading-relaxed">
+                    Nuestra oferta no es genérica; está alineada con las necesidades específicas de una empresa innovadora y en expansión como la suya.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h4 class="text-xl font-bold text-bolivar-green mb-6">Ventaja Competitiva para su Empresa</h4>
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="w-16 h-16 bg-white rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                <img src="https://i.postimg.cc/4xpT5Mf2/Dise-o-sin-t-tulo.png" alt="Potencia su Marca Empleadora" class="w-full h-full object-cover rounded-lg">
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-bolivar-dark mb-2">Potencia su Marca Empleadora</h5>
+                                <p class="text-sm text-bolivar-medium-gray leading-relaxed">Nuestro enfoque en el bienestar integral y familiar es un diferenciador clave para atraer y retener el mejor talento.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-16 h-16 bg-white rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                <img src="https://i.postimg.cc/WpfjbgY8/Dise-o-sin-t-tulo-1.png" alt="Optimiza la Operación" class="w-full h-full object-cover rounded-lg">
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-bolivar-dark mb-2">Optimiza la Operación</h5>
+                                <p class="text-sm text-bolivar-medium-gray leading-relaxed">Herramientas como 'Guardián de la Productividad' automatizan la gestión del SG-SST, liberando tiempo valioso para que su equipo se enfoque en el crecimiento del negocio.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-16 h-16 bg-white rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                <img src="https://i.postimg.cc/VsbRhctR/CRECIMIENTO.png" alt="Sostiene el Crecimiento" class="w-full h-full object-cover rounded-lg">
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-bolivar-dark mb-2">Sostiene el Crecimiento</h5>
+                                <p class="text-sm text-bolivar-medium-gray leading-relaxed">Programas de prevención que reducen el ausentismo y mejoran la productividad son clave para mantener la continuidad y eficiencia operativa mientras su empresa escala.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h4 class="text-xl font-bold text-bolivar-green mb-6">Consideraciones Clave</h4>
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="w-16 h-16 bg-white rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                <img src="https://i.postimg.cc/LszCGKww/INVERSION.png" alt="Inversión Estratégica" class="w-full h-full object-cover rounded-lg">
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-bolivar-dark mb-2">Inversión Estratégica, no un Gasto</h5>
+                                <p class="text-sm text-bolivar-medium-gray leading-relaxed">Le invitamos a ver sus aportes no como un costo, sino como una inversión estratégica en su activo más valioso: su gente. En ARL Bolívar, gestionamos activamente esta inversión para traducirla en resultados tangibles: mayor productividad, reducción del ausentismo y una cultura de prevención que fortalece su operación y se convierte en un motor para su crecimiento sostenible.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-16 h-16 bg-white rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                <img src="https://i.postimg.cc/QtvqMf21/ADOPCION.png" alt="Adopción de Herramientas" class="w-full h-full object-cover rounded-lg">
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-bolivar-dark mb-2">Adopción de Herramientas</h5>
+                                <p class="text-sm text-bolivar-medium-gray leading-relaxed">Ofrecemos una asesoría de acogida personalizada y capacitación continua para asegurar que su equipo aproveche al máximo todas nuestras plataformas tecnológicas sin fricción.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="trust" class="section">
+            <div class="text-center mb-8">
+                <h3 class="text-3xl font-bold text-bolivar-green mb-4">Un Socio Confiable para su Futuro</h3>
+                <p class="text-bolivar-medium-gray max-w-3xl mx-auto">Elija un aliado con la máxima solidez financiera y la confianza de miles de empresas en todo el país. Su tranquilidad es nuestro compromiso.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white rounded-lg shadow-lg p-6 text-center">
+                    <div class="text-4xl font-bold text-bolivar-green mb-2">AAA</div>
+                    <p class="text-bolivar-medium-gray font-medium">Calificación por Fitch Ratings</p>
+                    <p class="text-sm text-bolivar-medium-gray mt-2">Máxima solidez financiera.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-6 text-center">
+                    <div class="text-4xl font-bold text-bolivar-green mb-2">97.3%</div>
+                    <p class="text-bolivar-medium-gray font-medium">Índice de Retención</p>
+                    <p class="text-sm text-bolivar-medium-gray mt-2">La confianza de nuestros clientes.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-6 text-center">
+                    <div class="text-4xl font-bold text-bolivar-green mb-2">12%</div>
+                    <p class="text-bolivar-medium-gray font-medium">Crecimiento</p>
+                    <p class="text-sm text-bolivar-medium-gray mt-2">Por encima del mercado.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-6 text-center">
+                    <div class="text-2xl font-bold text-bolivar-green mb-2">GRUPO<br>BOLÍVAR</div>
+                    <p class="text-bolivar-medium-gray font-medium">Respaldo Sólido</p>
+                    <p class="text-sm text-bolivar-medium-gray mt-2">Uno de los grupos más importantes del país.</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg p-8">
+                <h4 class="text-2xl font-bold text-bolivar-green mb-6 text-center">Listos para potenciar a Imprimascol Ltda</h4>
+                <div class="mb-8">
+                    <p class="text-bolivar-medium-gray mb-6 text-center leading-relaxed">
+                        En ARL Bolívar entendemos que cada empresa es única. Por eso, queremos hacer parte de sus aliados estratégicos y acompañarlos en su proceso. Ahora el paso a seguir es presentar la carta de traslado, la cual dejamos a continuación para diligenciar.
+                    </p>
+                    
+                    <div class="w-full max-w-4xl bg-white rounded-xl shadow-lg p-8 space-y-8 mx-auto">
+
+                        <div class="text-center">
+                            <h1 class="text-3xl font-bold text-gray-800">Generador de Carta de Traslado ARL</h1>
+                            <p class="text-gray-500 mt-2">Completa los datos del formulario para generar el documento en PDF.</p>
+                        </div>
+                
+                        <form id="cartaForm" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-4">
+                                <div>
+                                    <label for="razonSocial" class="block text-sm font-medium text-gray-700">Razón Social de la Empresa *</label>
+                                    <input type="text" id="razonSocial" value="Imprimascol Ltda" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-bolivar-green-new focus:border-bolivar-green-new" required>
+                                </div>
+                                <div>
+                                    <label for="repLegal" class="block text-sm font-medium text-gray-700">Representante Legal *</label>
+                                    <input type="text" id="repLegal" value="Nombre Apellido" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-bolivar-green-new focus:border-bolivar-green-new" required>
+                                </div>
+                                <div>
+                                    <label for="arlActual" class="block text-sm font-medium text-gray-700">ARL Actual *</label>
+                                    <select id="arlActual" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-bolivar-green-new focus:border-bolivar-green-new">
+                                        <option>SURA</option>
+                                        <option>POSITIVA</option>
+                                        <option>COLMENA</option>
+                                        <option>BOLIVAR</option>
+                                        <option>EQUIDAD</option>
+                                        <option>AXA COLPATRIA</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="fechaTraslado" class="block text-sm font-medium text-gray-700">Fecha Deseada de Traslado *</label>
+                                    <input type="date" id="fechaTraslado" value="2025-12-31" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-bolivar-green-new focus:border-bolivar-green-new" required>
+                                </div>
+                                 <div>
+                                    <label for="ciudad" class="block text-sm font-medium text-gray-700">Ciudad de Expedición *</label>
+                                    <input type="text" id="ciudad" value="Bogotá, D.C." class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-bolivar-green-new focus:border-bolivar-green-new" required>
+                                </div>
+                            </div>
+                
+                            <div class="space-y-4">
+                                <div>
+                                    <label for="nit" class="block text-sm font-medium text-gray-700">NIT *</label>
+                                    <input type="text" id="nit" value="900.123.456-7" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-bolivar-green-new focus:border-bolivar-green-new" required>
+                                </div>
+                                <div>
+                                    <label for="cedulaRepLegal" class="block text-sm font-medium text-gray-700">Cédula Representante Legal *</label>
+                                    <input type="text" id="cedulaRepLegal" value="123.456.789" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-bolivar-green-new focus:border-bolivar-green-new" required>
+                                </div>
+                                 <div>
+                                    <label for="numTrabajadores" class="block text-sm font-medium text-gray-700">Número de Trabajadores *</label>
+                                    <input type="number" id="numTrabajadores" value="10" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-bolivar-green-new focus:border-bolivar-green-new" required>
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-sm font-medium text-gray-700">Email Corporativo</label>
+                                    <input type="email" id="email" value="correo@ejemplo.com" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-bolivar-green-new focus:border-bolivar-green-new">
+                                </div>
+                                 <div>
+                                    <label for="telefono" class="block text-sm font-medium text-gray-700">Teléfono de Contacto</label>
+                                    <input type="tel" id="telefono" value="3001234567" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-bolivar-green-new focus:border-bolivar-green-new">
+                                </div>
+                            </div>
+                
+                            <div class="md:col-span-2 flex justify-center mt-6">
+                                <button type="submit" class="w-full md:w-2/3 flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-lg font-medium text-white bg-bolivar-green-new hover:bg-bolivar-green-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-bolivar-green-new transition-transform transform hover:scale-105">
+                                    <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                                    Generar y Descargar PDF
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        let currentPillar = null;
+
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => section.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            const navButtons = document.querySelectorAll('.nav-btn');
+            navButtons.forEach(btn => {
+                btn.classList.remove('active-nav');
+                btn.classList.add('inactive-nav');
+            });
+            event.target.classList.remove('inactive-nav');
+            event.target.classList.add('active-nav');
+        }
+
+        function togglePillar(pillarId) {
+            const detailsContainer = document.getElementById('pillar-details');
+            const pillarDetail = document.getElementById(pillarId + '-details');
+            const allDetails = document.querySelectorAll('.pillar-detail');
+            const allCards = document.querySelectorAll('.pillar-card');
+            allCards.forEach(card => card.classList.remove('expanded'));
+            if (currentPillar === pillarId) {
+                detailsContainer.style.display = 'none';
+                currentPillar = null;
+            } else {
+                allDetails.forEach(detail => detail.style.display = 'none');
+                pillarDetail.style.display = 'block';
+                detailsContainer.style.display = 'block';
+                detailsContainer.classList.add('fade-in');
+                event.currentTarget.classList.add('expanded');
+                currentPillar = pillarId;
+                setTimeout(() => {
+                    detailsContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 100);
+            }
+        }
+
+        function analyzeRisk() {
+            const cargo = document.getElementById('cargoInput').value.trim().toLowerCase();
+            const resultDiv = document.getElementById('risk-analysis-result');
+            const contentDiv = document.getElementById('risk-analysis-content');
+            if (!cargo) {
+                alert('Por favor ingrese un cargo para analizar');
+                return;
+            }
+            resultDiv.style.display = 'block';
+            contentDiv.innerHTML = '<div class="text-center py-4"><div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div><p class="mt-2 text-bolivar-medium-gray">Analizando riesgos con IA...</p></div>';
+            setTimeout(() => {
+                let content = '';
+                if (cargo.includes('secretaria') || cargo.includes('administrativa') || cargo.includes('asistente')) {
+                    content = `
+                        <h6 class="text-xl font-bold text-blue-600 mb-4">Análisis de Riesgos: ${cargo.charAt(0).toUpperCase() + cargo.slice(1)}</h6>
+                        <p class="text-bolivar-medium-gray mb-6">Como experto en Seguridad y Salud en el Trabajo para Colombia, he identificado 4 riesgos clave y medidas preventivas específicas con nuestras herramientas de ARL Bolívar:</p>
+                        <div class="space-y-6">
+                            <div class="border-l-4 border-red-500 pl-4 bg-red-50 p-4 rounded"><h7 class="font-bold text-red-600 text-lg mb-2">🦴 Trastornos Musculoesqueléticos (TME)</h7><p class="text-bolivar-medium-gray text-sm mb-3">Posturas prolongadas, movimientos repetitivos (digitación, uso de mouse).</p><div class="bg-white rounded p-3 border border-red-200"><strong class="text-bolivar-green">Medida Preventiva ARL Bolívar:</strong><p class="text-bolivar-medium-gray text-sm mt-1">Utilizamos nuestro software <strong>Activate</strong> para evaluar la carga física del puesto. Implementamos el <strong>ADN de la Seguridad</strong> para identificar colaboradores con mayor predisposición a TME y personalizar las pausas activas. Nuestro <strong>Guardián de la Productividad</strong> programa recordatorios automáticos de ejercicios ergonómicos.</p></div></div>
+                            <div class="border-l-4 border-orange-500 pl-4 bg-orange-50 p-4 rounded"><h7 class="font-bold text-orange-600 text-lg mb-2">🧠 Estrés Laboral</h7><p class="text-bolivar-medium-gray text-sm mb-3">Alta carga de trabajo, presión por plazos, interrupciones constantes.</p><div class="bg-white rounded p-3 border border-orange-200"><strong class="text-bolivar-green">Medida Preventiva ARL Bolívar:</strong><p class="text-bolivar-medium-gray text-sm mt-1">Nuestro <strong>Diagnóstico de Cultura</strong> con IA evalúa 8 dimensiones de bienestar emocional. <strong>Affort Health</strong> proporciona charlas especializadas en manejo del estrés. La <strong>App Bolívar Conmigo</strong> incluye técnicas de relajación y mindfulness personalizadas.</p></div></div>
+                            <div class="border-l-4 border-yellow-500 pl-4 bg-yellow-50 p-4 rounded"><h7 class="font-bold text-yellow-600 text-lg mb-2">⚠️ Riesgo de Caídas</h7><p class="text-bolivar-medium-gray text-sm mb-3">Tropiezos, resbalones por desorden, pisos irregulares o derrames.</p><div class="bg-white rounded p-3 border border-yellow-200"><strong class="text-bolivar-green">Medida Preventiva ARL Bolívar:</strong><p class="text-bolivar-medium-gray text-sm mt-1">El <strong>Guardián de la Productividad</strong> incluye listas de chequeo de orden y aseo con recordatorios automáticos. Nuestro <strong>Software de Emergencias</strong> georreferencia zonas de riesgo y genera alertas preventivas. <strong>Bolívar Saber</strong> certifica en prevención de caídas.</p></div></div>
+                            <div class="border-l-4 border-purple-500 pl-4 bg-purple-50 p-4 rounded"><h7 class="font-bold text-purple-600 text-lg mb-2">👁️ Fatiga Visual</h7><p class="text-bolivar-medium-gray text-sm mb-3">Uso prolongado de pantallas, condiciones lumínicas inadecuadas.</p><div class="bg-white rounded p-3 border border-purple-200"><strong class="text-bolivar-green">Medida Preventiva ARL Bolívar:</strong><p class="text-bolivar-medium-gray text-sm mt-1">Nuestro <strong>Activate</strong> evalúa la ergonomía visual del puesto. El <strong>ADN de la Seguridad</strong> identifica predisposición a fatiga ocular. La <strong>App Bolívar Conmigo</strong> programa recordatorios de la regla 20-20-20 y ejercicios oculares personalizados.</p></div></div>
+                        </div>
+                        <div class="mt-6 p-4 bg-bolivar-green bg-opacity-10 border border-bolivar-green rounded-lg"><p class="text-sm text-bolivar-green"><strong>💡 Recomendación ARL Bolívar:</strong> Implementar nuestro <strong>Modelo de Productividad</strong> para alinear estas medidas preventivas con los objetivos corporativos de Imprimascol Ltda, midiendo el impacto del bienestar en la productividad administrativa.</p></div>`;
+                } else if (cargo.includes('operario') || cargo.includes('produccion') || cargo.includes('manufactura')) {
+                    content = `
+                        <h6 class="text-xl font-bold text-blue-600 mb-4">Análisis de Riesgos: ${cargo.charAt(0).toUpperCase() + cargo.slice(1)}</h6>
+                        <p class="text-bolivar-medium-gray mb-6">Análisis especializado para el sector de adhesivos y manufactura, con medidas preventivas usando nuestras herramientas de ARL Bolívar:</p>
+                        <div class="space-y-6">
+                            <div class="border-l-4 border-red-500 pl-4 bg-red-50 p-4 rounded"><h7 class="font-bold text-red-600 text-lg mb-2">⚗️ Exposición a Químicos</h7><p class="text-bolivar-medium-gray text-sm mb-3">Adhesivos, solventes industriales, vapores tóxicos.</p><div class="bg-white rounded p-3 border border-red-200"><strong class="text-bolivar-green">Medida Preventiva ARL Bolívar:</strong><p class="text-bolivar-medium-gray text-sm mt-1">Nuestro <strong>Software de Riesgo Químico</strong> gestiona sustancias, matrices de compatibilidad y hojas de seguridad. El <strong>ADN de la Seguridad</strong> identifica trabajadores con mayor susceptibilidad química. <strong>Bolívar Saber</strong> certifica en manejo seguro de adhesivos.</p></div></div>
+                            <div class="border-l-4 border-orange-500 pl-4 bg-orange-50 p-4 rounded"><h7 class="font-bold text-orange-600 text-lg mb-2">⚙️ Riesgos Mecánicos</h7><p class="text-bolivar-medium-gray text-sm mb-3">Maquinaria de producción, equipos cortantes, atrapamientos.</p><div class="bg-white rounded p-3 border border-orange-200"><strong class="text-bolivar-green">Medida Preventiva ARL Bolívar:</strong><p class="text-bolivar-medium-gray text-sm mt-1">El <strong>Guardián de la Productividad</strong> programa mantenimientos preventivos y listas de chequeo de seguridad. Nuestro <strong>Diagnóstico de Cultura</strong> evalúa comportamientos seguros. <strong>Rehand</strong> (IA) optimiza rehabilitación en caso de lesiones en miembros superiores.</p></div></div>
+                            <div class="border-l-4 border-yellow-500 pl-4 bg-yellow-50 p-4 rounded"><h7 class="font-bold text-yellow-600 text-lg mb-2">💪 Sobreesfuerzo Físico</h7><p class="text-bolivar-medium-gray text-sm mb-3">Manipulación manual de cargas, posturas forzadas.</p><div class="bg-white rounded p-3 border border-yellow-200"><strong class="text-bolivar-green">Medida Preventiva ARL Bolívar:</strong><p class="text-bolivar-medium-gray text-sm mt-1"><strong>Activate</strong> evalúa la carga física dinámica del puesto. El <strong>ADN de la Seguridad</strong> predice riesgo de lesiones musculoesqueléticas. Nuestro programa <strong>Retoma</strong> incluye rehabilitación integral con <strong>Rehand</strong> para recuperación optimizada.</p></div></div>
+                            <div class="border-l-4 border-red-600 pl-4 bg-red-50 p-4 rounded"><h7 class="font-bold text-red-700 text-lg mb-2">🔥 Incendio y Explosión</h7><p class="text-bolivar-medium-gray text-sm mb-3">Materiales inflamables, vapores, fuentes de ignición.</p><div class="bg-white rounded p-3 border border-red-200"><strong class="text-bolivar-green">Medida Preventiva ARL Bolívar:</strong><p class="text-bolivar-medium-gray text-sm mt-1">Nuestro <strong>Software de Emergencias</strong> administra planes de evacuación con georreferenciación. El <strong>Software de Riesgo Químico</strong> identifica incompatibilidades peligrosas. <strong>Bolívar Saber</strong> certifica en prevención de incendios específicos del sector.</p></div></div>
+                        </div>
+                        <div class="mt-6 p-4 bg-bolivar-green bg-opacity-10 border border-bolivar-green rounded-lg"><p class="text-sm text-bolivar-green"><strong>💡 Recomendación ARL Bolívar:</strong> Implementar nuestro <strong>Modelo de Productividad</strong> específico para manufactura, integrando todas estas herramientas en un dashboard único que demuestre cómo la prevención impulsa la eficiencia operacional de Imprimascol Ltda.</p></div>`;
+                } else {
+                    content = `
+                        <h6 class="text-xl font-bold text-blue-600 mb-4">Análisis de Riesgos: ${cargo.charAt(0).toUpperCase() + cargo.slice(1)}</h6>
+                        <p class="text-bolivar-medium-gray mb-6">Análisis general de riesgos laborales con medidas preventivas usando las herramientas de ARL Bolívar:</p>
+                        <div class="space-y-6">
+                            <div class="border-l-4 border-blue-500 pl-4 bg-blue-50 p-4 rounded"><h7 class="font-bold text-blue-600 text-lg mb-2">🔍 Evaluación Personalizada Requerida</h7><p class="text-bolivar-medium-gray text-sm mb-3">Para este cargo específico, recomendamos una evaluación detallada con nuestros especialistas.</p><div class="bg-white rounded p-3 border border-blue-200"><strong class="text-bolivar-green">Herramientas ARL Bolívar Disponibles:</strong><ul class="text-bolivar-medium-gray text-sm mt-2 space-y-1"><li>• <strong>ADN de la Seguridad:</strong> Test predictivo personalizado</li><li>• <strong>Diagnóstico de Cultura:</strong> IA que evalúa 8 dimensiones de seguridad</li><li>• <strong>Guardián de la Productividad:</strong> Gestión integral del SG-SST</li><li>• <strong>Activate:</strong> Evaluación de carga física</li><li>• <strong>Bolívar Saber:</strong> Capacitación especializada</li><li>• <strong>Software de Riesgo Químico:</strong> Si aplica exposición</li><li>• <strong>Rehand:</strong> Rehabilitación con IA para miembros superiores</li></ul></div></div>
+                        </div>
+                        <div class="mt-6 p-4 bg-bolivar-green bg-opacity-10 border border-bolivar-green rounded-lg"><p class="text-sm text-bolivar-green"><strong>💡 Recomendación:</strong> Contacte a nuestros especialistas para un análisis detallado del cargo "${cargo}" en el contexto específico de Imprimascol Ltda. Nuestro <strong>Modelo de Productividad</strong> se adaptará a las necesidades particulares de este rol.</p></div>`;
+                }
+                contentDiv.innerHTML = content;
+                setTimeout(() => {
+                    resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 100);
+            }, 3000);
+        }
+
+        function generateCampaign(type) {
+            const resultDiv = document.getElementById('campaign-result');
+            const contentDiv = document.getElementById('campaign-content');
+            resultDiv.style.display = 'block';
+            contentDiv.innerHTML = '<div class="text-center py-4"><div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-bolivar-green"></div><p class="mt-2 text-bolivar-medium-gray">Generando campañas personalizadas...</p></div>';
+            setTimeout(() => {
+                let content = '';
+                if (type === 'emocional') {
+                    content = `
+                        <h6 class="text-xl font-bold text-bolivar-green mb-4">¡Excelente iniciativa, Imprimascol Ltda!</h6>
+                        <p class="text-bolivar-medium-gray mb-6">El bienestar emocional es la piedra angular de una fuerza laboral feliz y productiva. Aquí les presento 3 ideas innovadoras y sostenibles para su campaña de una semana:</p>
+                        <div class="space-y-6">
+                            <div class="border-l-4 border-bolivar-green pl-4"><h7 class="font-bold text-bolivar-green text-lg mb-2">🧘‍♀️ Tu Pausa Consciente</h7><p class="text-bolivar-medium-gray text-sm mb-3">Esta actividad invita a los empleados a tomar micro-pausas diarias (10-15 minutos) para reconectar. Se ofrecerán sesiones virtuales guiadas de meditación y ejercicios de respiración para gestionar el estrés y mejorar la concentración.</p></div>
+                            <div class="border-l-4 border-bolivar-green pl-4"><h7 class="font-bold text-bolivar-green text-lg mb-2">🤝 Tejido de Emociones Positivas</h7><p class="text-bolivar-medium-gray text-sm mb-3">Una iniciativa interactiva para fortalecer la conexión y la gratitud. Cada día, se invitará a los empleados a compartir un mensaje positivo: un agradecimiento a un colega, un reconocimiento por un trabajo bien hecho, o una experiencia personal de alegría.</p></div>
+                            <div class="border-l-4 border-bolivar-green pl-4"><h7 class="font-bold text-bolivar-green text-lg mb-2">🏃‍♂️ Mueve tu Emoción, Refuerza tu Mente</h7><p class="text-bolivar-medium-gray text-sm mb-3">Un desafío que vincula la actividad física con la gestión de las emociones. Se animará a los empleados a aprovechar el gimnasio virtual Les Mills para liberar el estrés, mejorar el ánimo y construir resiliencia.</p></div>
+                        </div>`;
+                } else if (type === 'fisico') {
+                    content = `
+                        <h6 class="text-xl font-bold text-bolivar-green mb-4">¡Movimiento y Vitalidad para Imprimascol Ltda!</h6>
+                        <p class="text-bolivar-medium-gray mb-6">El bienestar físico es fundamental para mantener equipos energizados y productivos. Aquí tienes 3 propuestas dinámicas para una semana de activación física:</p>
+                        <div class="space-y-6">
+                            <div class="border-l-4 border-bolivar-green pl-4"><h7 class="font-bold text-bolivar-green text-lg mb-2">🏃‍♀️ Desafío 10,000 Pasos</h7><p class="text-bolivar-medium-gray text-sm mb-3">Una competencia amigable donde los equipos registran sus pasos diarios usando aplicaciones móviles. Incluye caminatas grupales durante los descansos y rutas sugeridas alrededor de las instalaciones.</p></div>
+                            <div class="border-l-4 border-bolivar-green pl-4"><h7 class="font-bold text-bolivar-green text-lg mb-2">💪 Pausas Activas Inteligentes</h7><p class="text-bolivar-medium-gray text-sm mb-3">Sesiones de 15 minutos cada 2 horas con ejercicios específicos para contrarrestar los riesgos ergonómicos del sector: estiramientos para muñecas, fortalecimiento de espalda y ejercicios respiratorios.</p></div>
+                            <div class="border-l-4 border-bolivar-green pl-4"><h7 class="font-bold text-bolivar-green text-lg mb-2">🥗 Nutrición en Acción</h7><p class="text-bolivar-medium-gray text-sm mb-3">Talleres prácticos sobre alimentación saludable en el trabajo, con énfasis en alimentos que fortalecen el sistema inmunológico. Incluye recetas rápidas y nutritivas.</p></div>
+                        </div>`;
+                } else if (type === 'financiero') {
+                    content = `
+                        <h6 class="text-xl font-bold text-bolivar-green mb-4">¡Fortaleza Financiera para Imprimascol Ltda!</h6>
+                        <p class="text-bolivar-medium-gray mb-6">El bienestar financiero reduce el estrés y mejora el enfoque laboral. Estas 3 iniciativas empoderarán a su equipo con herramientas financieras prácticas:</p>
+                        <div class="space-y-6">
+                            <div class="border-l-4 border-bolivar-green pl-4"><h7 class="font-bold text-bolivar-green text-lg mb-2">💡 Escuela de Finanzas Personales</h7><p class="text-bolivar-medium-gray text-sm mb-3">Talleres interactivos sobre presupuesto familiar, ahorro inteligente y manejo de deudas, con herramientas digitales adaptadas al perfil salarial del sector industrial.</p></div>
+                            <div class="border-l-4 border-bolivar-green pl-4"><h7 class="font-bold text-bolivar-green text-lg mb-2">🎯 Reto del Ahorro Inteligente</h7><p class="text-bolivar-medium-gray text-sm mb-3">Un desafío de 30 días donde los empleados establecen metas de ahorro personalizadas y reciben tips diarios sobre reducción de gastos, con una app de seguimiento.</p></div>
+                            <div class="border-l-4 border-bolivar-green pl-4"><h7 class="font-bold text-bolivar-green text-lg mb-2">🏠 Camino a la Casa Propia</h7><p class="text-bolivar-medium-gray text-sm mb-3">Un programa especializado para empleados interesados en adquirir vivienda, con orientación sobre subsidios, créditos y estrategias de ahorro programado.</p></div>
+                        </div>`;
+                }
+                content += `
+                    <div class="mt-6 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                        <p class="text-xs text-yellow-800"><strong>Nota:</strong> Las actividades y beneficios están sujetos a la oferta de bienestar empresarial aplicable y a la disponibilidad de proveedores aliados.</p>
+                    </div>
+                `;
+                contentDiv.innerHTML = content;
+                setTimeout(() => {
+                    resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 100);
+            }, 2000);
+        }
+
+        function updateComparison() {
+            const selectedInsurer = document.getElementById('currentInsurer').value;
+            const comparisonTable = document.getElementById('comparison-table');
+            const noSelection = document.getElementById('no-selection');
+            const competitorHeader = document.getElementById('competitor-header');
+            const comparisonTbody = document.getElementById('comparison-tbody');
+            if (!selectedInsurer) {
+                comparisonTable.style.display = 'none';
+                noSelection.style.display = 'block';
+                return;
+            }
+            competitorHeader.textContent = selectedInsurer;
+            comparisonTable.style.display = 'block';
+            noSelection.style.display = 'none';
+            const comparisonData = {'SURA':{'RESPALDO':'✅ Compañía con más de 20 años, calificación AAA, respaldo Grupo SURA','APOYO ADMINISTRATIVO':'✅ Portal transaccional<br>✅ Chat asesoría virtual<br>✅ Web consultas públicas<br>✅ Módulo revisión casos médicos','SOLUCIONES TECNOLÓGICAS':'✅ Herramienta SG-SST (6 módulos)<br>✅ Calculadora ausentismo<br>✅ Elecciones Comités<br>✅ Tablero Analítica<br>✅ Software salud mental PRAXA','ATENCIÓN MÉDICA':'✅ Atención accidentes leves en empresa<br>✅ Cobertura en 4 ciudades principales','COBERTURA INTERNACIONAL – TRABAJADORES EN MISIÓN':'✅ Gastos médicos trabajador hasta 20.000 USD<br>✅ Cónyuge e hijos hasta 15.000 USD<br>✅ Cobertura hasta 120 días','VALORES AGREGADOS':'✅ Matriz legal en línea<br>✅ Programa VIVE MÁS<br>✅ Línea atención especializada química y medio ambiente<br>✅ Empresas SURA: gestión riesgos','PROGRAMA DE FORMACIÓN':'✅ 4 modalidades (presencial, virtual, online y colegios)<br>✅ Cobertura nacional presencial','ACOMPAÑAMIENTO EN PREVENCIÓN':'✅ Guías de algunos programas<br>✅ Campañas PYP y señalización<br>✅ Videos SST<br>✅ Informe gerencial indicadores','PLATAFORMAS VIRTUALES EDUCATIVAS':'✅ Campus virtual + 100 sesiones grabadas<br>✅ Programa formaciones en vivo (3.000 participantes)','ASISTENCIA DOMICILIARIA':'❌ No especifica','PLATAFORMA DE CAMPAÑAS EN PREVENCIÓN':'❌ No detalla'},'COLMENA':{'RESPALDO':'✅ Fundación Grupo Social (1994), Calificación AAA, Certificación ISO 9001.','APOYO ADMINISTRATIVO':'✅ Portal transaccional, chat virtual (Mary y WhatsApp), portal web trabajadores, equipo soporte y asesores.','SOLUCIONES TECNOLÓGICAS':'✅ Plataforma Colmena Gestión (modelo GIRE, 100% web, trazabilidad e indicadores).<br>✅ Apps de inspecciones, pausas activas, diagnóstico riesgo músculo-esquelético.<br>✅ ATENEA (gestión preventiva), impresión de señalización, campus asociado.','ATENCIÓN MÉDICA':'✅ Línea Efectiva, red asistencial y de farmacias, programa de rehabilitación integral, medicina laboral, reporte digital de AT en tiempo real.','COBERTURA INTERNACIONAL – TRABAJADORES EN MISIÓN':'✅ USD 40.000 trabajador, USD 15.000 familiar, 30.000 euros en Europa.<br>✅ Coberturas adicionales: odontología, pérdida de equipaje, repatriación, asistencia legal, fianzas y hotel.','VALORES AGREGADOS':'✅ Minisitio de gestión del conocimiento y actualización de matriz legal.','PROGRAMA DE FORMACIÓN':'✅ Escuela "FORMAR" (4.200 horas virtual, online y presencial), desarrollo de competencias UPC.','ACOMPAÑAMIENTO EN PREVENCIÓN':'✅ Director integral, asesores por empresa, aliados especializados.<br>✅ Programa GIRE, campañas, juegos, señalización y QR.','PLATAFORMAS VIRTUALES EDUCATIVAS':'✅ Campus virtual personalizado, gestión del conocimiento, Colmena Gestión SGSST (app inspecciones).','ASISTENCIA DOMICILIARIA':'✅ Atención médica domiciliaria y teleconsulta.','PLATAFORMA DE CAMPAÑAS EN PREVENCIÓN':'✅ Campañas con material (afiches, cartillas, mailing).<br>✅ Campañas transversales y de bienvenida, campus asociado, diseño educativo multimedia.'},'AXA COLPATRIA':{'RESPALDO':'✅ Más de 25 años como ARL, 68 años en el sector asegurador.<br>✅ Presencia en 51 países.','APOYO ADMINISTRATIVO':'✅ Portal transaccional.<br>✅ Manejo de independientes (novedades, certificaciones, consultas).<br>✅ Bienvenida presencial ARL.','SOLUCIONES TECNOLÓGICAS':'✅ RADAR – software SG-SST.<br>✅ Aplicativo de ausentismo laboral.<br>✅ Aplicativo de gestión de medicina laboral.','ATENCIÓN MÉDICA':'✅ Atención accidentes leves en la empresa.<br>✅ Cobertura en 8 ciudades principales (Bogotá, Medellín, Barranquilla, Cali, Bucaramanga, Villavicencio, Neiva, Cartagena).','COBERTURA INTERNACIONAL – TRABAJADORES EN MISIÓN':'✅ USD 40.000 trabajador.<br>✅ USD 12.000 cónyuge e hijos.<br>✅ Hasta 120 días.<br>✅ Adicionales: 150 USD pérdida pasaporte y otros.','VALORES AGREGADOS':'✅ Línea de apoyo en riesgo psicosocial.<br>✅ Beneficios lealtad clientes.<br>✅ Asesoría jurídica en riesgos laborales.','PROGRAMA DE FORMACIÓN':'✅ PIC integral: 160 horas/año.<br>✅ Escuela SST Virtual: 500 horas/año.<br>✅ PIC Pymes: 160 horas/año.','ACOMPAÑAMIENTO EN PREVENCIÓN':'❌ No se especifican horas de acompañamiento presencial.','PLATAFORMAS VIRTUALES EDUCATIVAS':'✅ Universidad AXA Colpatria.','ASISTENCIA DOMICILIARIA':'❌ No se especifica.','PLATAFORMA DE CAMPAÑAS EN PREVENCIÓN':'❌ No se especifica.'},'POSITIVA':{'RESPALDO':'✅ Entidad mixta con participación de la Nación.','APOYO ADMINISTRATIVO':'✅ Portal Positiva en Línea: afiliaciones, certificados, reportes ATEL, incapacidades, actualizaciones.','SOLUCIONES TECNOLÓGICAS':'✅ Positiva en Línea (gestión administrativa).<br>✅ Alissta (riesgos laborales).<br>✅ Posipedia (biblioteca SST).<br>✅ EnVivo (asesoría en tiempo real).<br>✅ Positiva Cuida (siniestros y red prestadores).','ATENCIÓN MÉDICA':'✅ Cobertura nacional con IPS aliadas.<br>✅ Autorizaciones médicas vía Positiva Cuida.','COBERTURA INTERNACIONAL – TRABAJADORES EN MISIÓN':'✅ Assist Card: enfermedad común, medicamentos, odontología, hospitalización.<br>✅ Carné descargable.','VALORES AGREGADOS':'✅ Programas para pensionados.<br>✅ Oferta educativa en SST.','PROGRAMA DE FORMACIÓN':'✅ Positiva Educa: presencial y virtual.<br>✅ Cursos SG-SST (50 y 20 horas).','ACOMPAÑAMIENTO EN PREVENCIÓN':'✅ Asesoría técnica especializada.<br>✅ Programas de vigilancia epidemiológica.<br>✅ Investigación AT/EL.<br>✅ Planes de trabajo anuales.','PLATAFORMAS VIRTUALES EDUCATIVAS':'✅ Posipedia y Positiva Travesía (cursos virtuales, recursos).','ASISTENCIA DOMICILIARIA':'✅ Atención médica domiciliaria con EMI.','PLATAFORMA DE CAMPAÑAS EN PREVENCIÓN':'✅ Positiva Comunica: campañas, material gráfico y audiovisual.'}};
+            const bolivarData = {'RESPALDO':'✅ Compañía con 28 años de experiencia como ARL, 85 años en sector asegurador, calificación AAA, mayor patrimonio, respaldo Grupo Bolívar','APOYO ADMINISTRATIVO':'✅ Portal transaccional<br>✅ Oficina virtual ARL<br>✅ Bienvenida ARL<br>✅ Web consultas públicas<br>✅ Área de acogida y cercanía<br>✅ Módulo revisión casos médicos<br>✅ CAVI asesor en línea','SOLUCIONES TECNOLÓGICAS':'✅ Guardián productividad (18 módulos)<br>✅ Software comités<br>✅ ACTIVATE (pausas activas)<br>✅ Plan emergencias<br>✅ KINEBOT<br>✅ Riesgo químico<br>✅ Bolívar Saber<br>✅ Social Airbag','ATENCIÓN MÉDICA':'✅ Atención accidentes leves en empresa o casa<br>✅ Cobertura 6 ciudades principales y municipios aledaños<br>✅ 5.000 aliados nacionales','COBERTURA INTERNACIONAL – TRABAJADORES EN MISIÓN':'✅ Gastos médicos trabajador hasta 40.000 USD<br>✅ Cónyuge e hijos hasta 15.000 USD<br>✅ Cobertura hasta 120 días<br>✅ 150 USD pérdida pasaporte y adicionales','VALORES AGREGADOS':'✅ Bienestar empresarial completo<br>✅ PROFE Bienestar Empresarial<br>✅ App Bolívar Conmigo<br>✅ Línea atención psicológica<br>✅ Asesoría jurídica mensual y boletines legales','PROGRAMA DE FORMACIÓN':'✅ 7700 horas PROFE año<br>✅ 105 horas PROFE PYMES<br>✅ 8 modalidades variadas<br>✅ Convenios internacionales<br>✅ Formación brigadas presencial alta logística<br>✅ Formación para la familia','ACOMPAÑAMIENTO EN PREVENCIÓN':'✅ Guías completas todos los programas<br>✅ Estrategia cultura productiva y segura<br>✅ Campañas y juegos de prevención<br>✅ Informe gestión anual con indicadores<br>✅ 58 horas acompañamiento SG-SST','PLATAFORMAS VIRTUALES EDUCATIVAS':'✅ Bolívar Saber: gestión autónoma Pyme','ASISTENCIA DOMICILIARIA':'✅ ARL Dinámica: atención accidentes leves a domicilio, controles posteriores, menor incapacidad','PLATAFORMA DE CAMPAÑAS EN PREVENCIÓN':'✅ Estrategias lúdicas<br>✅ Prevenir jugando (digitales y físicos)<br>✅ Realidad virtual en alto riesgo<br>✅ Actividades vivenciales (outdoor, mindfulness, caninos, finanzas, convivencia familiar, etc.)'};
+            let tableContent = '';
+            const variables = Object.keys(bolivarData);
+            variables.forEach((variable, index) => {
+                const bolivarContent = bolivarData[variable].replace(/\n/g, '<br>');
+                const competitorContent = comparisonData[selectedInsurer][variable].replace(/\n/g, '<br>');
+                tableContent += `<tr class="comparison-row"><td class="px-6 py-4 font-bold text-bolivar-green bg-green-50">${variable}</td><td class="px-6 py-4 text-sm leading-relaxed">${bolivarContent}</td><td class="px-6 py-4 text-sm leading-relaxed text-bolivar-medium-gray">${competitorContent}</td></tr>`;
+            });
+            comparisonTbody.innerHTML = tableContent;
+        }
+
+        function downloadPlanPDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            doc.setFontSize(18);
+            doc.text("Plan de Trabajo Anual - Imprimascol Ltda", 14, 22);
+            doc.autoTable({
+                html: '#planTrabajoTable',
+                startY: 30,
+                theme: 'grid',
+                headStyles: { fillColor: [0, 128, 68] },
+            });
+            doc.save('Plan_de_Trabajo_Imprimascol_Ltda.pdf');
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in');
+                    }
+                });
+            }, observerOptions);
+            document.querySelectorAll('.pillar-card, .bg-white').forEach(el => {
+                observer.observe(el);
+            });
+        });
+
+        document.getElementById('cartaForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const razonSocial = document.getElementById('razonSocial').value;
+            const nit = document.getElementById('nit').value;
+            const repLegal = document.getElementById('repLegal').value;
+            const cedulaRepLegal = document.getElementById('cedulaRepLegal').value;
+            const arlActual = document.getElementById('arlActual').value;
+            const fechaTrasladoInput = document.getElementById('fechaTraslado').value;
+            const ciudad = document.getElementById('ciudad').value;
+            const hoy = new Date();
+            const opcionesFecha = { year: 'numeric', month: 'long', day: 'numeric' };
+            const fechaHoyFormateada = hoy.toLocaleDateString('es-CO', opcionesFecha);
+            const fechaTrasladoParts = fechaTrasladoInput.split('-');
+            const fechaTrasladoObj = new Date(fechaTrasladoParts[0], fechaTrasladoParts[1] - 1, fechaTrasladoParts[2]);
+            const diaTraslado = fechaTrasladoObj.getDate();
+            const diaTexto = (diaTraslado === 1) ? 'primero' : diaTraslado;
+            const fechaTrasladoFormateada = `día ${diaTexto} (${diaTraslado.toString().padStart(2, '0')}) de ${fechaTrasladoObj.toLocaleDateString('es-CO', { month: 'long' })} de ${fechaTrasladoObj.getFullYear()}`;
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({ orientation: 'p', unit: 'mm', format: 'a4' });
+            const margin = 20;
+            const pageWidth = doc.internal.pageSize.getWidth();
+            const usableWidth = pageWidth - (margin * 2);
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(11);
+            let cursorY = margin;
+            doc.text(`${ciudad}, ${fechaHoyFormateada}`, pageWidth - margin, cursorY, { align: 'right' });
+            cursorY += 15;
+            doc.setFont("helvetica", "bold");
+            doc.text("Señores", margin, cursorY);
+            cursorY += 5;
+            doc.text(`ARL ${arlActual.toUpperCase()}`, margin, cursorY);
+            cursorY += 5;
+            doc.setFont("helvetica", "normal");
+            doc.text("Ciudad", margin, cursorY);
+            cursorY += 15;
+            const textoCuerpo1 = `En mi calidad de representante legal de ${razonSocial}, identificada con el Nit ${nit}, me dirijo a ustedes de conformidad con lo establecido en el artículo 7 del decreto 1772 de 1994, modificado por el artículo 2.2.4.2.1.4 del Decreto 1072 de 2015. Por medio de la presente, les informo que a partir del ${fechaTrasladoFormateada}, la empresa que represento se desafiliará de ARL ${arlActual}, en virtud de que ha tomado la decisión de trasladarse a otra Administradora de Riesgos Laborales.`;
+            const lines1 = doc.splitTextToSize(textoCuerpo1, usableWidth);
+            doc.text(lines1, margin, cursorY);
+            cursorY += (lines1.length * 5) + 5;
+            const textoCuerpo2 = `Así mismo, y de acuerdo a lo establecido en la circular 052 de 2002, les solicitamos amablemente expedir la constancia de afiliación dentro de los 10 días siguientes al recibo de esta comunicación, con toda la información requerida por la norma, incluyendo: razón social, número de formulario, vigencia de la afiliación, número de trabajadores, relación de centros de trabajo y el estado de cuenta del empleador.`;
+            const lines2 = doc.splitTextToSize(textoCuerpo2, usableWidth);
+            doc.text(lines2, margin, cursorY);
+            cursorY += (lines2.length * 5) + 5;
+            const textoCuerpo3 = `De conformidad con lo anterior, mediante la recepción de esta comunicación, se entiende surtido el aviso exigido por la ley. En caso de no recibir la constancia respectiva en el término establecido, se dará por entendida la aceptación del traslado.`;
+            const lines3 = doc.splitTextToSize(textoCuerpo3, usableWidth);
+            doc.text(lines3, margin, cursorY);
+            cursorY += (lines3.length * 5) + 10;
+            doc.text("Agradezco su colaboración y pronta gestión.", margin, cursorY);
+            cursorY += 10;
+            doc.text("Cordialmente,", margin, cursorY);
+            cursorY += 25;
+            doc.setFont("helvetica", "bold");
+            doc.text(repLegal, margin, cursorY);
+            cursorY += 5;
+            doc.setFont("helvetica", "normal");
+            doc.text(`CC. ${cedulaRepLegal}`, margin, cursorY);
+            cursorY += 5;
+            doc.text(razonSocial, margin, cursorY);
+            cursorY += 5;
+            doc.text(`Nit. ${nit}`, margin, cursorY);
+            const nombreArchivo = `Carta_Traslado_${razonSocial.replace(/[^a-z0-9]/gi, '_')}.pdf`;
+            doc.save(nombreArchivo);
+        });
+    </script>
+</body>
+</html>
